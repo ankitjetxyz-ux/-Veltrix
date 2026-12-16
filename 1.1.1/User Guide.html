@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptive Computing 1.1.1 | User Guide</title>
+<style>
+:root{color-scheme:light dark;font:1rem/1.65 system-ui,sans-serif}body{max-width:74ch;margin:3rem auto;padding:0 1.3rem}h1,h2{line-height:1.2}h2{margin-top:2rem}hr{border:0;border-top:1px solid GrayText}dt{font-weight:650;margin-top:.6rem}dd{margin-left:0}
+</style>
+<header><p>ADAPTIVE COMPUTING · 1.1.1</p><h1>User Guide</h1><p>Monitor the PC and apply supported Windows settings when you switch applications.</p><p><a href="Setup%20Guide.html">Installation and permissions</a></p></header>
+<hr>
+<main>
+<h2>Home and Performance</h2>
+<p>Home shows the active app, automation status, live readings, and verified settings changes. Choose a metric and time range in Live activity. Performance shows recorded CPU, GPU, memory, battery, disk, and network readings. Hover over a chart to see the time and value. Gaps mean a reading was unavailable. Find optimization history in <strong>More options</strong>.</p>
+<h2>Edit Apps</h2>
+<ol>
+<li>Open <strong>Edit Apps</strong> and find the application. Use refresh or add an executable if it is missing.</li>
+<li>Open the app's configuration. Select the supported settings you want, save the profile, and enable it. A profile can use different settings for battery and AC where the control offers that choice.</li>
+<li>Set the utility to <strong>Active</strong>, switch to that application, and check Home for the results. You can edit, copy, disable, or remove a configuration from the app list.</li>
+</ol>
+<dl>
+<dt>Windows Desktop and Window Sharing</dt><dd>Configure the desktop when no application is focused, or configure Window Sharing for supported side-by-side layouts. The agent uses visible window positions to identify a shared environment. A system-wide setting has one active value at a time.</dd>
+<dt>Display, power, and process controls</dt><dd>Profiles can expose brightness, power plans and modes, Energy Saver, display and sleep timeouts, processor efficiency, and process settings. Options depend on the active device, power source, and OS. Fan speed and vendor-specific performance modes need a compatible manufacturer integration.</dd>
+<dt>Audio, windows, and media</dt><dd>Where available, profiles can adjust audio sessions, volume or mute, and supported window placement and pinning. Media companion controls appear only for an app with a compatible media session. Audio and display controls are available through profiles where supported.</dd>
+<dt>Verification and manual changes</dt><dd>Enable <strong>Lock app with Windows Hello</strong> on a profile while the utility is Active. The agent minimizes protected windows until you verify with Windows. Switching apps or minimizing keeps a running app unlocked. After the app fully exits, its next launch needs verification. Windows presents and controls the native verification dialog. If you cancel, the protected window stays minimized. This desktop control reacts to windows as they appear, so an app can start and may briefly show content before the utility minimizes it.</dd>
+</dl>
+<h2>Power</h2>
+<p>Use the manual button to switch Energy Saver. The displayed state follows Windows confirmation. Manual override holds across app switches until you select <strong>Resume policy</strong> or the agent stops. The global options are <strong>Windows managed</strong>, <strong>Automatic</strong>, <strong>Always on</strong>, and <strong>Always off</strong>. Automatic can use battery thresholds or the unplugged option. An explicit application profile can supply its own Energy Saver setting.</p>
+<p>Low-battery protection can block turning Energy Saver off. Plugged-in switching can depend on Windows Quick Settings. If the app asks you to open Quick Settings, open it while the request is applying. <strong>Windows power controls</strong> shows supported power mode and timeout controls. Windows power mode and Energy Saver are separate Windows settings.</p>
+<h2>Display, Audio, and Cooling</h2>
+<p>Display lists connected screens and exposes brightness where Windows provides control. Audio shows available endpoints, supported playback controls, and current app session levels when reported. Cooling is shown only when the agent has meaningful thermal readings. Battery details appear when the Windows battery controller reports them.</p>
+<h2>Settings and window controls</h2>
+<dl>
+<dt>Active</dt><dd>Runs automatic profile and global policy changes.</dd>
+<dt>Paused</dt><dd>Continues monitoring and permits supported manual controls.</dd>
+<dt>Disabled</dt><dd>Suspends automation and manual writes by the utility.</dd>
+<dt>Safe Mode</dt><dd>Allows inspection for recovery. Select <strong>Start normal operation</strong> to reconnect a normal-mode agent.</dd>
+</dl>
+<p>Choose what happens to managed settings when pausing, disabling, or exiting. Settings also controls sign-in startup, Energy Saver popups, theme, opening mode, and tray behavior. Open the matching section for window behavior, shortcuts, sign-in startup, notifications, or data and baseline settings.</p>
+<p>Drag the dashboard by its title bar or the compact sidebar by its top grip. Pinning is available in <strong>More options</strong> and on the compact sidebar. If you close to tray, use the tray icon to open the dashboard again or choose <strong>Exit utility</strong> to stop the agent.</p>
+<h2>Diagnostics and local data</h2>
+<p>Read the connection, hardware support, and execution report in <strong>Diagnostics</strong>. Refresh the report after changing hardware or settings. Export only when you want to share a report. Profiles, preferences, and recorded metrics are stored locally. Use retention settings to control how long history stays on the PC.</p>
+</main>
+</html>

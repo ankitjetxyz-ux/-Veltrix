@@ -1,0 +1,2 @@
+97b7e882542b0288bee0a1dea4913a1b75c20851505e9f5c4168ee6000a78b71  AdaptiveComputing-1.1.1-x64-Setup.exe
+e2058894c4b1fe49150519101fb00cdb257e7056360856c103fba8ba20fbba0a  AdaptiveComputing-1.1.1-Windows-x64.zip
