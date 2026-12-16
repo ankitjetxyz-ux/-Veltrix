@@ -200,6 +200,9 @@ flowchart TD
     F --> B
 ```
 
+
+<img width="1917" height="998" alt="image" src="https://github.com/user-attachments/assets/25a2bdf0-befe-4ee5-a80b-aa240739b181" />
+
 ## System Architecture
 
 Veltrix uses a modular architecture that separates the user interface, background monitoring, decision-making and hardware interaction.
