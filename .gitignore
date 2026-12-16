@@ -1,0 +1,16 @@
+artifacts/
+**/bin/
+**/obj/
+TestResults/
+.vs/
+*.user
+*.dmp
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.pfx
+*.snk
+*.exe
+*.zip
+.env

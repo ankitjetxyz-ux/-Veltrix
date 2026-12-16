@@ -1,0 +1,13 @@
+{
+  "Coding": ["code", "code-insiders", "Visual Studio Code", "Visual Studio Code - Insiders", "VS Code", "codium", "cursor", "devenv", "Microsoft Visual Studio", "rider64", "idea64", "pycharm64", "studio64", "eclipse", "webstorm64", "clion64", "sublime_text", "notepad++", "zed", "windsurf", "nvim"],
+  "Compilation": ["msbuild", "csc", "cl", "clang", "rustc", "ninja", "javac", "g++", "gcc", "link"],
+  "Reading": ["acrord32", "acrobat", "Adobe Acrobat", "sumatrapdf", "foxitpdfreader", "foxitreader", "kindle", "okular", "calibre", "winword", "Microsoft Word", "mupdf"],
+  "Browsing": ["msedge", "Microsoft Edge", "chrome", "Google Chrome", "firefox", "Mozilla Firefox", "brave", "Brave Browser", "opera", "vivaldi", "waterfox"],
+  "Media": ["spotify", "vlc", "mpv", "mpc-hc", "wmplayer", "music.ui", "Microsoft Media Player"],
+  "Communication": ["discord", "slack", "ms-teams", "teams", "zoom", "webex", "whatsapp", "telegram", "signal", "thunderbird", "outlook"],
+  "Creative": ["photoshop", "Adobe Photoshop", "illustrator", "premiere pro", "Adobe Premiere Pro", "afterfx", "blender", "resolve", "krita", "gimp", "audacity", "obs64"],
+  "Social": ["instagram", "facebook", "tiktok", "reddit", "twitter"],
+  "AiInference": ["ollama", "ollama app", "lm studio", "llama-server", "comfyui"],
+  "Gaming": ["minecraft.windows", "cs2", "dota2", "fortniteclient-win64-shipping", "valorant-win64-shipping", "eldenring", "helldivers2", "rocketleague", "overwatch"],
+  "Desktop": ["explorer", "notepad", "calculatorapp", "mspaint", "microsoft.photos", "excel", "powerpnt", "soffice", "onenote"]
+}

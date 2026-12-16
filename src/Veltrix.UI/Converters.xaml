@@ -1,0 +1,32 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:core="using:Veltrix.Core.Models"
+    xmlns:sys="using:System">
+
+    <!-- Activity Type to Color -->
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="ActivityReadingColor" Color="{StaticResource ActivityReading}" />
+            <SolidColorBrush x:Key="ActivityVideoColor" Color="{StaticResource ActivityVideo}" />
+            <SolidColorBrush x:Key="ActivitySocialColor" Color="{StaticResource ActivitySocial}" />
+            <SolidColorBrush x:Key="ActivityCodingColor" Color="{StaticResource ActivityCoding}" />
+            <SolidColorBrush x:Key="ActivityCompilationColor" Color="{StaticResource ActivityCompilation}" />
+            <SolidColorBrush x:Key="ActivityAiInferenceColor" Color="{StaticResource ActivityAiInference}" />
+            <SolidColorBrush x:Key="ActivityGamingColor" Color="{StaticResource ActivityGaming}" />
+            <SolidColorBrush x:Key="ActivityIdleColor" Color="{StaticResource ActivityIdle}" />
+            <SolidColorBrush x:Key="ActivityUnknownColor" Color="{StaticResource ActivityUnknown}" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+
+    <!-- Converters -->
+    <core:ActivityToColorConverter x:Key="ActivityToColorConverter" />
+    <core:ActivityToStringConverter x:Key="ActivityToStringConverter" />
+    <core:PercentConverter x:Key="PercentConverter" />
+    <core:ThermalToColorConverter x:Key="ThermalToColorConverter" />
+    <core:BoolToBrushConverter x:Key="BoolToBrushConverter" />
+    <core:BoolToStringConverter x:Key="BoolToStringConverter" />
+    <core:TimeAgoConverter x:Key="TimeAgoConverter" />
+    <core:DateTimeConverter x:Key="DateTimeConverter" />
+
+</ResourceDictionary>

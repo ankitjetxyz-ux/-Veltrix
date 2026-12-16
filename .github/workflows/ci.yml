@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  windows:
+    name: Windows build, deployment, and tests
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      VELTRIX_ARTIFACTS_PATH: ${{ runner.temp }}\veltrix-artifacts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Validate production deployment
+        run: .\scripts\veltrix.ps1 Recover
+      - name: Test unit and integration projects
+        run: .\scripts\veltrix.ps1 Test -Suite All
+      - name: Test recovery safeguards
+        run: .\scripts\Test-Recovery.ps1
+      - name: Upload diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: veltrix-diagnostics
+          path: |
+            ${{ env.VELTRIX_ARTIFACTS_PATH }}/test-results/*.trx
+            ${{ env.VELTRIX_ARTIFACTS_PATH }}/logs/*.log
+          if-no-files-found: ignore

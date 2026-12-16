@@ -1,0 +1,407 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:converters="using:Veltrix.UI.Converters">
+
+    <!-- Import all resource dictionaries -->
+    <ResourceDictionary.MergedDictionaries>
+        <Source Uri="/ShadcnColors.xaml" ElementName="Root" />
+        <Source Uri="/ShadcnTypography.xaml" ElementName="Root" />
+        <Source Uri="/ShadcnSpacing.xaml" ElementName="Root" />
+    </ResourceDictionary.MergedDictionaries>
+
+    <!-- ====================== -->
+    <!-- Corner Radius Utilities -->
+    <!-- ====================== -->
+
+    <SolidColorBrush x:Key="CornerRadiusSm" Color="#00000000"/>
+    <CornerRadius x:Key="RadiusSm">4</CornerRadius>
+    <CornerRadius x:Key="RadiusMd">8</CornerRadius>
+    <CornerRadius x:Key="RadiusLg">12</CornerRadius>
+    <CornerRadius x:Key="RadiusFull">9999</CornerRadius>
+
+    <!-- ====================== -->
+    <!-- Shadow Utilities -->
+    <!-- ====================== -->
+
+    <DropShadowPanel x:Key="ShadowSm" Shadow="0 1px 2px 0 rgba(0, 0, 0, 0.1), 0 1px 1px 0 rgba(0, 0, 0, 0.06), 0 2px 5px 0 rgba(0, 0, 0, 0.05)" />
+    <DropShadowPanel x:Key="ShadowMd" Shadow="0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)" />
+    <DropShadowPanel x:Key="ShadowLg" Shadow="0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)" />
+
+    <!-- ====================== -->
+    <!-- Button Styles -->
+    <!-- ====================== -->
+
+    <!-- Primary Button -->
+    <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{ThemeResource Accent}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="FontFamily" Value="SF Pro Text, Segoe UI, system-ui, -apple-system"/>
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="FontWeight" Value="500"/>
+        <Setter Property="Padding" Value="8 12"/>
+        <Setter Property="CornerRadius" Value="RadiusMd"/>
+        <Setter Property="Height" Value="36"/>
+        <Setter Property="Cursor" Value="Pointer"/>
+        <Setter Property="Template">
+            <ControlTemplate TargetType="Button">
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{x:Null}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Height="{TemplateBinding Height}">
+                    <ContentPresenter HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                </Border>
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal"/>
+                        <VisualState x:Name="PointerOver">
+                            <Storyboard>
+                                <ColorToStoryboardTarget To="{ThemeResource AccentHover}" Duration="0:0:0.2"/>
+                            </Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="Pressed">
+                            <Storyboard>
+                                <ColorToStoryboardTarget To="{ThemeResource AccentPressed}" Duration="0:0:0.2"/>
+                            </Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="Disabled">
+                            <Storyboard>
+                                <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Background">
+                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SurfaceTertiaryColor}"/>
+                                </ObjectAnimationUsingKeyFrames>
+                                <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Foreground">
+                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource TextTertiary}"/>
+                                </ObjectAnimationUsingKeyFrames>
+                            </Storyboard>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+            </ControlTemplate>
+        </Style>
+
+        <!-- Secondary Button -->
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{ThemeResource TextPrimary}"/>
+            <Setter Property="FontFamily" Value="SF Pro Text, Segoe UI, system-ui, -apple-system"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="500"/>
+            <Setter Property="Padding" Value="8 12"/>
+            <Setter Property="CornerRadius" Value="RadiusMd"/>
+            <Setter Property="BorderBrush" Value="{ThemeResource BorderPrimary}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Cursor" Value="Pointer"/>
+            <ControlTemplate TargetType="Button">
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Height="{TemplateBinding Height}">
+                    <ContentPresenter HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                </Border>
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal"/>
+                        <VisualState x:Name="PointerOver">
+                            <Storyboard>
+                                <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="BorderBrush">
+                                    <DiscreteObjectKeyFrame KeyTime="0:0:0.2" Value="{ThemeResource Accent}"/>
+                                </ObjectAnimationUsingKeyFrames>
+                                <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Foreground">
+                                    <DiscreteObjectKeyFrame KeyTime="0:0:0.2" Value="{ThemeResource Accent}"/>
+                                </ObjectAnimationUsingKeyFrames>
+                            </Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="Pressed">
+                            <Storyboard>
+                                <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Opacity">
+                                    <DiscreteObjectKeyFrame KeyTime="0" Value="0.8"/>
+                                </ObjectAnimationUsingKeyFrames>
+                            </Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="Disabled">
+                            <Storyboard>
+                                <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="BorderBrush">
+                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource BorderSecondary}"/>
+                                </ObjectAnimationUsingKeyFrames>
+                                <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Foreground">
+                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource TextTertiary}"/>
+                                </ObjectAnimationUsingKeyFrames>
+                            </Storyboard>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+            </ControlTemplate>
+        </Style>
+
+        <!-- Outline Button -->
+        <Style x:Key="OutlineButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{ThemeResource Accent}"/>
+            <Setter Property="FontFamily" Value="SF Pro Text, Segoe UI, system-ui, -apple-system"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="500"/>
+            <Setter Property="Padding" Value="8 12"/>
+            <Setter Property="CornerRadius" Value="RadiusMd"/>
+            <Setter Property="BorderBrush" Value="{ThemeResource Accent}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Cursor" Value="Pointer"/>
+            <ControlTemplate TargetType="Button">
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        Height="{TemplateBinding Height}">
+                    <ContentPresenter HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                </Border>
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Normal"/>
+                        <VisualState x:Name="PointerOver">
+                            <Storyboard>
+                                <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Background">
+                                    <DiscreteObjectKeyFrame KeyTime="0:0:0.2" Value="{ThemeResource AccentBackground}"/>
+                                </ObjectAnimationUsingKeyFrames>
+                                <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Foreground">
+                                    <DiscreteObjectKeyFrame KeyTime="0:0:0.2" Value="{ThemeResource Accent}"/>
+                                </ObjectAnimationUsingKeyFrames>
+                            </Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="Pressed">
+                            <Storyboard>
+                                <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Opacity">
+                                    <DiscreteObjectKeyFrame KeyTime="0" Value="0.8"/>
+                                </ObjectAnimationUsingKeyFrames>
+                            </Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="Disabled">
+                            <Storyboard>
+                                <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="BorderBrush">
+                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource BorderSecondary}"/>
+                                </ObjectAnimationUsingKeyFrames>
+                                <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Foreground">
+                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource TextTertiary}"/>
+                                </ObjectAnimationUsingKeyFrames>
+                            </Storyboard>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+            </ControlTemplate>
+        </Style>
+
+        <!-- Tertiary Button -->
+        <Style x:Key="TertiaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{ThemeResource TextSecondary}"/>
+            <Setter Property="FontFamily" Value="SF Pro Text, Segoe UI, system-ui, -apple-system"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="6 10"/>
+            <ControlTemplate TargetType="Button">
+                <Border Background="Transparent" Padding="{TemplateBinding Padding}">
+                    <ContentPresenter/>
+                </Border>
+            </ControlTemplate>
+        </Style>
+
+        <!-- ====================== -->
+        <!-- Input Field Styles -->
+        <!-- ====================== -->
+
+        <!-- Text Box -->
+        <Style x:Key="TextBoxStyle" TargetType="TextBox">
+            <Setter Property="FontFamily" Value="SF Pro Text, Segoe UI, system-ui, -apple-system"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Background" Value="{ThemeResource SurfaceTertiaryColor}"/>
+            <Setter Property="Foreground" Value="{ThemeResource TextPrimary}"/>
+            <Setter Property="Padding" Value="8 12"/>
+            <Setter Property="CornerRadius" Value="RadiusMd"/>
+            <Setter Property="BorderBrush" Value="{ThemeResource BorderTertiary}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="SelectionBackground" Value="{ThemeResource Accent}"/>
+            <ControlTemplate TargetType="TextBox">
+                <Border x:Name="ContentRoot"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        SnapsToDevicePixels="True">
+                        <ScrollViewer x:Name="PART_ContentHost"
+                      Margin="{ThemeResource InputPadding}"
+                      Focusable="False" />
+                </Border>
+            </ControlTemplate>
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.5"/>
+                </Trigger>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="{ThemeResource Accent}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Password Box -->
+        <Style x:Key="PasswordBoxStyle" TargetType="PasswordBox">
+            <Setter Property="FontFamily" Value="SF Pro Text, Segoe UI, system-ui, -apple-system"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Background" Value="{ThemeResource SurfaceTertiaryColor}"/>
+            <Setter Property="Foreground" Value="{ThemeResource TextPrimary}"/>
+            <Setter Property="Padding" Value="8 12"/>
+            <Setter Property="CornerRadius" Value="RadiusMd"/>
+            <Setter Property="BorderBrush" Value="{ThemeResource BorderTertiary}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <ControlTemplate TargetType="PasswordBox">
+                <Border x:Name="ContentRoot"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        SnapsToDevicePixels="True">
+                    <ScrollViewer x:Name="PART_ContentHost"
+              Margin="{ThemeResource InputPadding}"
+              Focusable="False" />
+                </Border>
+            </ControlTemplate>
+        </Style>
+
+        <!-- ====================== -->
+        <!-- Card Component -->
+        <!-- ====================== -->
+
+        <!-- Default Card -->
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{ThemeResource SurfaceSecondary}"/>
+            <Setter Property="CornerRadius" Value="RadiusLg"/>
+            <Setter Property="Padding" Value="CardPadding"/>
+            <Setter Property="Margin" Value="CardMargin"/>
+            <Setter Property="Effect" Value="{ThemeResource ShadowMd}"/>
+        </Style>
+
+        <!-- Elevated Card -->
+        <Style x:Key="ElevatedCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="{ThemeResource SurfaceSecondary}"/>
+            <Setter Property="CornerRadius" Value="RadiusLg"/>
+            <Setter Property="Padding" Value="CardPadding"/>
+            <Setter Property="Margin" Value="CardMargin"/>
+            <Setter Property="Effect" Value="{ThemeResource ShadowLg}"/>
+        </Style>
+
+        <!-- ====================== -->
+        <!-- Segmented Control -->
+        <!-- ====================== -->
+
+        <Style x:Key="SegmentedControlStyle" TargetType="Control">
+            <Setter Property="Background" Value="{ThemeResource SurfaceTertiaryColor}"/>
+            <Setter Property="Foreground" Value="{ThemeResource TextPrimary}"/>
+            <Setter Property="SelectionHighlightColor" Value="{ThemeResource Accent}"/>
+            <Setter Property="CornerRadius" Value="RadiusLg"/>
+            <Setter Property="Height" Value="32"/>
+        </Style>
+
+        <!-- ====================== -->
+        <!-- Tab Styles -->
+        <!-- ====================== -->
+
+        <Style x:Key="TabItemStyle" TargetType="TabItem">
+            <Setter Property="FontFamily" Value="SF Pro Text, Segoe UI, system-ui, -apple-system"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Weight="500"/>
+            <Setter Property="Padding" Value="12 4"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{ThemeResource TextSecondary}"/>
+            <ControlTemplate TargetType="TabItem">
+                <Border x:Name="Border"
+                        Background="Transparent"
+                        Padding="0 0 0 8">
+                    <ContentPresenter x:Name="Content"
+                      ContentSource="Header"
+                      Margin="0 4"/>
+                </Border>
+                <VisualStateManager.VisualStateGroups>
+                    <VisualStateGroup x:Name="CommonStates">
+                        <VisualState x:Name="Selected">
+                            <Storyboard>
+                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Border"
+                                              Storyboard.TargetProperty="Background">
+                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource SurfaceTertiaryColor}"/>
+                                </ObjectAnimationUsingKeyFrames>
+                                <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Foreground">
+                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource TextPrimary}"/>
+                                </ObjectAnimationUsingKeyFrames>
+                            </Storyboard>
+                        </VisualState>
+                        <VisualState x:Name="Unselected">
+                            <Storyboard>
+                                <ObjectAnimationUsingKeyFrames Storyboard.TargetName="Border"
+                                              Storyboard.TargetProperty="Background">
+                                    <DiscreteObjectKeyFrame KeyTime="0" Value="Transparent"/>
+                                </ObjectAnimationUsingKeyFrames>
+                                <ObjectAnimationUsingKeyFrames Storyboard.TargetProperty="Foreground">
+                                    <DiscreteObjectKeyFrame KeyTime="0" Value="{ThemeResource TextSecondary}"/>
+                                </ObjectAnimationUsingKeyFrames>
+                            </Storyboard>
+                        </VisualState>
+                    </VisualStateGroup>
+                </VisualStateManager.VisualStateGroups>
+            </ControlTemplate>
+        </Style>
+
+        <!-- ====================== -->
+        <!-- Popover -->
+        <!-- ====================== -->
+
+        <Style x:Key="PopoverStyle" TargetType="Popup">
+            <Setter Property="Placement" Value="Bottom"/>
+            <Setter Property="Offset" Value="0 4"/>
+            <Setter Property="BorderBrush" Value="{ThemeResource BorderPrimary}"/>
+            <Setter Property="Background" Value="{ThemeResource SurfaceSecondary}"/>
+            <Setter Property="CornerRadius" Value="RadiusLg"/>
+            <Setter Property="MaxWidth" Value="300"/>
+            <Setter Property="Shadow" Value="{ThemeResource ShadowLg}"/>
+        </Style>
+
+        <!-- ====================== -->
+        <!-- Notification -->
+        <!-- ====================== -->
+
+        <Style x:Key="NotificationStyle" TargetType="ContentDialog">
+            <Setter Property="Background" Value="{ThemeResource SurfaceSecondary}"/>
+            <Setter Property="BorderBrush" Value="{ThemeResource BorderPrimary}"/>
+            <Setter Property="CornerRadius" Value="RadiusLg"/>
+            <Setter Property="Foreground" Value="{ThemeResource TextPrimary}"/>
+        </Style>
+
+        <!-- ====================== -->
+        <!-- List Item -->
+        <!-- ====================== -->
+
+        <Style x:Key="ListItemStyle" TargetType="ListViewItem">
+            <Setter Property="Padding" Value="0 4"/>
+            <Setter Property="FontFamily" Value="SF Pro Text, Segoe UI, system-ui, -apple-system"/>
+            <Setter Property="FontSize" Value="14"/>
+        </Style>
+
+        <!-- ====================== -->
+        <!-- Progress Ring -->
+        <!-- ====================== -->
+
+        <Style x:Key="ProgressRingStyle" TargetType="ProgressRing">
+            <Setter Property="Foreground" Value="{ThemeResource Accent}"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Width" Value="32"/>
+        </Style>
+
+        <!-- ====================== -->
+        <!-- Scroll View -->
+        <!-- ====================== -->
+
+        <Style x:Key="ScrollViewerStyle" TargetType="ScrollViewer">
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="HorizontalScrollBarVisibility" Value="Disabled"/>
+            <Setter Property="BringIntoViewOnFocus" Value="True"/>
+        </Style>

@@ -1,0 +1,57 @@
+<Page
+    x:Class="Veltrix.UI.Views.ActivityPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:vm="using:Veltrix.UI.ViewModels"
+    xmlns:core="using:Veltrix.Core.Models"
+    mc:Ignorable="d"
+    Background="Transparent">
+
+    <Grid RowDefinitions="Auto,Auto,*" RowSpacing="10" Margin="16,6,16,16">
+        <StackPanel Orientation="Horizontal" Spacing="10">
+            <StackPanel Spacing="4">
+                <TextBlock Text="Optimization history" Style="{StaticResource PageHeadingStyle}" />
+                <TextBlock Text="{x:Bind ViewModel.HistoryStatus, Mode=OneWay}" Foreground="{ThemeResource TextSecondary}" TextWrapping="Wrap" />
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Filters -->
+        <Border Grid.Row="1" Style="{StaticResource CardStyle}">
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="8">
+                <StackPanel Spacing="4" Grid.ColumnSpan="2">
+                    <TextBlock Text="Since" Style="{ThemeResource CaptionTextBlockStyle}" />
+                    <DatePicker SelectedDate="{x:Bind ViewModel.FilterSince, Mode=TwoWay}" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Spacing="4">
+                    <TextBlock Text="Activity Type" Style="{ThemeResource CaptionTextBlockStyle}" />
+                    <ComboBox ItemsSource="{x:Bind ViewModel.ActivityOptions}" SelectedIndex="{x:Bind ViewModel.ActivityFilterIndex, Mode=TwoWay}" />
+                </StackPanel>
+
+                <Button Grid.Row="1" Grid.Column="1" Content="Refresh" Click="Refresh_Click" Style="{StaticResource PrimaryButtonStyle}" VerticalAlignment="Bottom" />
+            </Grid>
+        </Border>
+
+        <!-- Activity List -->
+        <Border Grid.Row="2" Style="{StaticResource CardStyle}">
+            <ListView ItemsSource="{x:Bind ViewModel.ActivityHistory, Mode=OneWay}" ItemContainerStyle="{StaticResource ListItemContainerStyle}">
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="core:AuditEntry">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                            <Border Width="3" CornerRadius="1.5" Background="{x:Bind ActivityType, Converter={StaticResource ActivityToColorConverter}}" />
+                            <StackPanel Grid.Column="1" Spacing="3">
+                                <TextBlock Text="{x:Bind ForegroundProcess}" FontWeight="SemiBold" />
+                                <TextBlock Text="{x:Bind Reason.HumanReadableExplanation}" Foreground="{ThemeResource TextSecondary}" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Spacing="4" HorizontalAlignment="Right">
+                                <TextBlock Text="{x:Bind Timestamp, Converter={StaticResource DateTimeConverter}}" Foreground="{ThemeResource TextTertiary}" FontSize="11" />
+                            </StackPanel>
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+        </Border>
+    </Grid>
+</Page>

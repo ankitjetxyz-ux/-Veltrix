@@ -1,0 +1,54 @@
+name: Veltrix release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      VELTRIX_ARTIFACTS_PATH: ${{ runner.temp }}\veltrix-build
+      RELEASE_PATH: ${{ runner.temp }}\veltrix-release
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Verify tag and isolated tests
+        run: |
+          [xml]$metadata = Get-Content Directory.Build.props -Raw
+          $version = @($metadata.Project.PropertyGroup.Version | Where-Object { $_ }) -join ''
+          if ($env:GITHUB_REF_TYPE -ne 'tag' -or $env:GITHUB_REF_NAME -ne "v$version") {
+            throw 'Select the release tag that matches Directory.Build.props.'
+          }
+          "VELTRIX_VERSION=$version" >> $env:GITHUB_ENV
+          .\scripts\veltrix.ps1 Test -Suite All
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build and validate Windows x64 payload
+        run: .\scripts\veltrix.ps1 Recover -SelfContained
+      - name: Generate installer and checksums
+        run: |
+          $compiler = Join-Path ${env:ProgramFiles(x86)} 'Inno Setup 6\ISCC.exe'
+          if (!(Test-Path -LiteralPath $compiler)) {
+            choco install innosetup --no-progress -y
+            if ($LASTEXITCODE -ne 0) { throw 'Could not install Inno Setup.' }
+          }
+          .\scripts\Package-Release.ps1 -ArtifactsPath $env:VELTRIX_ARTIFACTS_PATH -Compiler $compiler -OutputPath $env:RELEASE_PATH
+      - name: Create draft GitHub Release
+        run: |
+          $version = $env:VELTRIX_VERSION
+          $notes = "docs/release/veltrix-$version.md"
+          $assets = @(
+            (Join-Path $env:RELEASE_PATH "Veltrix-$version-x64-Setup.exe"),
+            (Join-Path $env:RELEASE_PATH "Veltrix-$version-Windows-x64.zip"),
+            (Join-Path $env:RELEASE_PATH 'SHA256SUMS.txt')
+          )
+          gh release create "v$version" @assets --verify-tag --draft --title "Veltrix $version" --notes-file $notes
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

@@ -1,0 +1,55 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Spacing Scale - macOS System Spacing -->
+
+    <!-- Tight -->
+    <x:Double x:Key="TightSpacing">2</x:Double>
+
+    <!-- Default -->
+    <x:Double x:Key="DefaultSpacing">4</x:Double>
+
+    <!-- Medium -->
+    <x:Double x:Key="MediumSpacing">8</x:Double>
+
+    <!-- Large -->
+    <x:Double x:Key="LargeSpacing">12</x:Double>
+
+    <!-- Extra Large -->
+    <x:Double x:Key="ExtraLargeSpacing">16</x:Double>
+
+    <!-- Extra Extra Large -->
+    <x:Double x:Key="ExtraExtraLargeSpacing">20</x:Double>
+
+    <!-- Component Spacing -->
+
+    <!-- Card Padding -->
+    <x:Double x:Key="CardPadding">16</x:Double>
+
+    <!-- Card Margin -->
+    <x:Double x:Key="CardMargin">8</x:Double>
+
+    <!-- Button Padding -->
+    <x:Double x:Key="ButtonPadding">8 16</x:Double>
+
+    <!-- Input Field Padding -->
+    <x:Double x:Key="InputPadding">8 12</x:Double>
+
+    <!-- Section Spacing -->
+    <x:Double x:Key="SectionSpacing">16</x:Double>
+
+    <!-- Page Margin -->
+    <x:Double x:Key="PageMargin">24</x:Double>
+
+    <!-- Grid Gap -->
+    <x:Double x:Key="GridGap">8</x:Double>
+
+    <!-- Avatar Size -->
+    <x:Double x:Key="AvatarSize">32</x:Double>
+
+    <!-- Icon Size -->
+    <x:Double x:Key="IconSize">16</x:Double>
+
+    <!-- Checkmark Size -->
+    <x:Double x:Key="CheckmarkSize">16</x:Double>

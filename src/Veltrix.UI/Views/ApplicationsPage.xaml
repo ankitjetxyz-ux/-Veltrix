@@ -1,0 +1,122 @@
+<Page
+    x:Class="Veltrix.UI.Views.ApplicationsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Veltrix.UI.Views">
+    <Grid Padding="16,8,16,12" RowDefinitions="Auto,*" RowSpacing="8">
+        <StackPanel Spacing="4">
+            <TextBlock Text="Edit Apps" Style="{StaticResource PageHeadingStyle}" />
+            <TextBlock x:Name="Notice" Foreground="{ThemeResource TextSecondary}" TextWrapping="Wrap"
+                       AutomationProperties.LiveSetting="Polite" />
+        </StackPanel>
+
+        <Grid x:Name="Browse" Grid.Row="1" RowDefinitions="Auto,*" RowSpacing="8">
+            <Grid RowDefinitions="Auto,Auto,Auto" ColumnDefinitions="*,Auto" RowSpacing="7" ColumnSpacing="8">
+                <TextBox x:Name="Search" Grid.ColumnSpan="2" PlaceholderText="Search applications" AutomationProperties.Name="Search applications"
+                         TextChanged="FilterChanged" />
+                <ComboBox x:Name="Filter" Grid.Row="1" SelectedIndex="0" HorizontalAlignment="Stretch"
+                          SelectionChanged="FilterChanged" AutomationProperties.Name="Filter applications">
+                    <ComboBoxItem x:Name="AllAppsFilter" Content="All Apps" />
+                    <ComboBoxItem x:Name="ConfiguredFilter" Content="Configured" />
+                    <ComboBoxItem x:Name="UnconfiguredFilter" Content="Unconfigured" />
+                </ComboBox>
+                <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                    <Button x:Name="RefreshApps" Content="Refresh" Click="Refresh_Click" Style="{StaticResource GlassButtonStyle}"
+                            AutomationProperties.Name="Refresh applications" />
+                    <Button Content="Add app" Click="Add_Click" Style="{StaticResource GlassButtonStyle}" />
+                </StackPanel>
+                <Grid Grid.Row="2" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*" ColumnSpacing="6">
+                    <ProgressRing x:Name="DiscoveryProgress" Width="16" Height="16" IsActive="False" Visibility="Collapsed" />
+                    <TextBlock x:Name="DiscoveryNotice" Grid.Column="1" Text="Discovering applications…" TextWrapping="Wrap"
+                               Foreground="{ThemeResource TextSecondary}" AutomationProperties.LiveSetting="Polite" />
+                </Grid>
+            </Grid>
+            <ListView x:Name="AppList" Grid.Row="1" SelectionMode="Single" AutomationProperties.Name="Applications"
+                      ScrollViewer.HorizontalScrollMode="Disabled" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                      ScrollViewer.VerticalScrollMode="Enabled" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                <ListView.ItemsPanel>
+                    <ItemsPanelTemplate><ItemsStackPanel /></ItemsPanelTemplate>
+                </ListView.ItemsPanel>
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="local:ApplicationListRow">
+                        <StackPanel>
+                            <TextBlock Text="{x:Bind SectionHeading}" Visibility="{x:Bind SectionVisibility}"
+                                       Style="{StaticResource SectionHeaderStyle}" Margin="4,10,0,5"
+                                       AutomationProperties.HeadingLevel="Level2" />
+                        <Border Style="{StaticResource CardStyle}" Padding="10,7" Margin="0,2" MinHeight="54"
+                                ToolTipService.ToolTip="{x:Bind Identity}">
+                            <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" ColumnSpacing="8">
+                                <Grid Width="30" Height="30" VerticalAlignment="Center">
+                                    <FontIcon Glyph="{x:Bind FallbackGlyph}" FontSize="17" Foreground="{ThemeResource TextSecondary}" />
+                                    <Image Width="30" Height="30" Stretch="Uniform" Loaded="AppIcon_Loaded" DataContextChanged="AppIcon_Changed" />
+                                </Grid>
+                                <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                    <TextBlock Text="{x:Bind Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                                               Foreground="{ThemeResource TextPrimary}" ToolTipService.ToolTip="{x:Bind Name}" />
+                                    <TextBlock Text="{x:Bind Status}" FontSize="12" Foreground="{ThemeResource TextSecondary}"
+                                               TextTrimming="CharacterEllipsis" />
+                                </StackPanel>
+                                <Button Grid.Column="2" Content="{x:Bind Action}" Tag="{x:Bind Application.Id}" Click="Configure_Click"
+                                        VerticalAlignment="Center" Style="{StaticResource GlassButtonStyle}" />
+                                <Button Grid.Column="3" Content="Enable" Tag="{x:Bind Application.Id}" Click="ToggleProfile_Click"
+                                        Visibility="{x:Bind EnableVisibility}" VerticalAlignment="Center" Style="{StaticResource GlassButtonStyle}" />
+                                <Button Grid.Column="4" AutomationProperties.Name="Configuration actions"
+                                        ToolTipService.ToolTip="Configuration actions" VerticalAlignment="Center" Style="{StaticResource GlassButtonStyle}">
+                                    <FontIcon Glyph="&#xE712;" FontSize="15" />
+                                    <Button.Flyout>
+                                        <MenuFlyout>
+                                            <MenuFlyoutItem Text="Disable Configuration" Tag="{x:Bind Application.Id}" Click="ToggleProfile_Click"
+                                                            Visibility="{x:Bind DisableVisibility}" />
+                                            <MenuFlyoutItem Text="Remove Configuration" Tag="{x:Bind Application.Id}" Click="Delete_Click"
+                                                            Visibility="{x:Bind ManagementVisibility}" />
+                                            <MenuFlyoutItem Text="Copy to another app" Tag="{x:Bind Application.Id}" Click="Duplicate_Click"
+                                                            Visibility="{x:Bind ManagementVisibility}" />
+                                            <MenuFlyoutItem Text="Configure from current settings" Tag="{x:Bind Application.Id}" Click="UseCurrent_Click" />
+                                        </MenuFlyout>
+                                    </Button.Flyout>
+                                </Button>
+                            </Grid>
+                        </Border>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        <Setter Property="Padding" Value="0" />
+                    </Style>
+                </ListView.ItemContainerStyle>
+            </ListView>
+            <TextBlock x:Name="EmptyList" Grid.Row="1" Visibility="Collapsed" Text="No matching applications."
+                       Margin="10,12" Foreground="{ThemeResource TextSecondary}" TextWrapping="Wrap" IsHitTestVisible="False" />
+        </Grid>
+
+        <Grid Grid.Row="1" x:Name="Editor" Visibility="Collapsed" RowDefinitions="*,Auto" RowSpacing="8">
+            <ScrollViewer x:Name="EditorScroll">
+                <StackPanel Spacing="8" Padding="0,0,5,0">
+                    <Border Style="{StaticResource CardStyle}">
+                        <StackPanel Spacing="8">
+                            <TextBlock x:Name="AppName" FontSize="21" FontWeight="SemiBold" TextWrapping="Wrap" />
+                            <TextBlock x:Name="ControlsStatus" Foreground="{ThemeResource TextSecondary}" TextWrapping="Wrap"
+                                       AutomationProperties.LiveSetting="Polite" Visibility="Collapsed" />
+                            <Button x:Name="RetryControls" Content="Retry controls" Click="RetryControls_Click"
+                                    Style="{StaticResource GlassButtonStyle}" Visibility="Collapsed" />
+                            <CheckBox x:Name="ProfileEnabled" Content="Enable this configuration" />
+                            <ComboBox x:Name="CapabilityFilter" SelectedIndex="0" SelectionChanged="CapabilityFilter_Changed"
+                                      AutomationProperties.Name="Capabilities to show">
+                                <ComboBoxItem Content="Relevant capabilities" />
+                                <ComboBoxItem Content="All supported capabilities" />
+                            </ComboBox>
+                        </StackPanel>
+                    </Border>
+                    <StackPanel x:Name="ControlsPanel" Spacing="8" />
+                </StackPanel>
+            </ScrollViewer>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="6">
+                <Button x:Name="SaveProfileButton" Content="Save Settings" Click="Save_Click" Style="{StaticResource PrimaryButtonStyle}" />
+                <Button x:Name="CancelProfileButton" Content="Cancel" Click="Back_Click" Style="{StaticResource GlassButtonStyle}" />
+                <Button x:Name="ResetProfileButton" Content="Reset" Click="Reset_Click" Style="{StaticResource GlassButtonStyle}" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

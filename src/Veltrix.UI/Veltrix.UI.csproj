@@ -1,0 +1,75 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Platform Condition="'$(Platform)' == '' or '$(Platform)' == 'AnyCPU'">x64</Platform>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CA1416;CS1591;CS0067;CS1998</NoWarn>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <AssemblyName>Veltrix.UI</AssemblyName>
+    <RootNamespace>Veltrix.UI</RootNamespace>
+    <OutputType>WinExe</OutputType>
+    <ApplicationIcon>Assets\Veltrix.ico</ApplicationIcon>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <WindowsAppSDKSelfContained>false</WindowsAppSDKSelfContained>
+    <UseWinUI>true</UseWinUI>
+    <!-- Keep XAML compiler inputs short for Windows checkouts with long paths. -->
+    <XamlGeneratedOutputPath Condition="'$(XamlGeneratedOutputPath)' == ''">$(BaseIntermediateOutputPath)xaml\$(Platform)\$(Configuration)\</XamlGeneratedOutputPath>
+    <XamlSavedStateFileName Condition="'$(XamlSavedStateFileName)' == ''">XamlShortPathState.xml</XamlSavedStateFileName>
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <WindowsPackageType Condition="'$(WindowsPackageType)' == ''">None</WindowsPackageType>
+    <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\Veltrix.ico;Assets\Square44x44Logo.png;Assets\Square150x150Logo.png;Assets\StoreLogo.png"
+             CopyToOutputDirectory="PreserveNewest" />
+    <FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
+    <Compile Remove="DashboardService.cs" />
+    <Page Remove="Styles\Shadcn*.xaml" />
+    <ProjectReference Include="..\Veltrix.Core\Veltrix.Core.csproj" />
+    <Compile Include="..\Veltrix.Core\Models\Converters.cs" Link="Models\Converters.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
+    <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.4654" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <!-- Retain compiled resources when publishing an existing unpackaged build. -->
+  <Target Name="IncludeUnpackagedXamlInPublish"
+          AfterTargets="ComputeResolvedFilesToPublishList"
+          Condition="'$(WindowsPackageType)' == 'None'">
+    <Error Condition="!Exists('$(TargetDir)$(AssemblyName).pri') or !Exists('$(TargetDir)App.xbf')"
+           Text="The WinUI build did not produce its compiled resources. Build the UI before publishing." />
+    <ItemGroup>
+      <_CompiledXaml Include="$(TargetDir)**\*.xbf;$(TargetDir)$(AssemblyName).pri"
+                     Exclude="$(TargetDir)publish\**\*" />
+      <_CompiledXamlPublish Include="@(_CompiledXaml)">
+        <RelativePath>%(_CompiledXaml.RecursiveDir)%(_CompiledXaml.Filename)%(_CompiledXaml.Extension)</RelativePath>
+        <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      </_CompiledXamlPublish>
+      <ResolvedFileToPublish Remove="@(_CompiledXamlPublish)" MatchOnMetadata="RelativePath" MatchOnMetadataOptions="PathLike" />
+      <ResolvedFileToPublish Include="@(_CompiledXamlPublish)" />
+    </ItemGroup>
+  </Target>
+
+</Project>

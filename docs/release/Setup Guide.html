@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veltrix 1.2.0 | Setup Guide</title>
+<style>
+:root{color-scheme:light dark;font:1rem/1.65 system-ui,sans-serif}body{max-width:72ch;margin:3rem auto;padding:0 1.3rem}h1,h2{line-height:1.2}h2{margin-top:2rem}hr{border:0;border-top:1px solid GrayText}code{overflow-wrap:anywhere}li+li{margin-top:.4rem}
+</style>
+<header><p>ADAPTIVE COMPUTING · 1.2.0</p><h1>Setup Guide</h1><p>Install, start, update, and remove the Windows desktop application.</p></header>
+<hr>
+<main>
+<h2>System requirements</h2>
+<ul>
+<li>Windows 11 or Windows 10 version 22H2 (build 19045) on an x64 PC. The x64 installer can also run under Windows 11 ARM64 emulation. Hardware automation on ARM64 has not been validated. Use a Windows version still receiving security updates.</li>
+<li>A signed-in desktop session and at least 1 GB of free space on the install drive. The installer includes the .NET and Windows App SDK runtime files.</li>
+<li>Device-specific controls require Windows support and compatible drivers. See the <a href="User%20Guide.html">User Guide</a> for examples.</li>
+</ul>
+<h2>Install and start</h2>
+<ol>
+<li>Extract the release ZIP and open <strong>Veltrix-1.2.0-x64-Setup.exe</strong>. The same installer works as a standalone download.</li>
+<li>Read the permissions information and MIT license. Setup installs for your Windows account, normally under <code>%LOCALAPPDATA%\Programs\Veltrix</code>. It creates Start menu shortcuts and an entry in Windows Installed apps.</li>
+<li>Select <strong>Open Veltrix</strong> at the end of Setup, or search for <strong>Veltrix</strong> in Start. The dashboard starts the matching background agent.</li>
+<li>In <strong>Home</strong>, check the agent connection. Then choose <strong>Settings → Automation → Utility state → Active → Apply utility settings</strong> when you want automatic profile changes. A fresh installation starts paused.</li>
+</ol>
+<h2>Permissions and consent</h2>
+<ul>
+<li><strong>Setup and everyday use.</strong> Use your normal Windows account. Setup does not request administrator access or install a system service. Windows may show a publisher or reputation warning for an unsigned installer. Verify the source and SHA-256 against the publisher's separately supplied checksum before proceeding. If your organization blocks it, contact your administrator.</li>
+<li><strong>Start at Windows sign-in.</strong> Turn this on explicitly in Settings. The app creates a shortcut in your account's Startup folder. Turn the setting off to remove it.</li>
+<li><strong>Windows Hello.</strong> Enable verification per app in Edit Apps, where available. Windows asks for your PIN, fingerprint, or other configured method through its own prompt. The utility receives the verification result.</li>
+<li><strong>System and device controls.</strong> Select the changes you want in a profile. Windows permissions, driver capabilities, and safety rules still apply. When a control says permission is required or the manufacturer must provide support, consult Diagnostics or your IT administrator for that control.</li>
+</ul>
+<h2>Update or uninstall</h2>
+<p>Right-click the Veltrix tray icon and choose <strong>Exit utility</strong> before running a newer installer or uninstalling. For an update, run the new installer in the same folder. For removal, use <strong>Settings → Apps → Installed apps → Veltrix → Uninstall</strong>.</p>
+<p>Personal settings and history live in <code>%LOCALAPPDATA%\Veltrix</code>. To back them up, exit the utility and copy that folder. Uninstall preserves it for reinstalling. Delete it separately only when you want to erase those settings and history.</p>
+<h2>If the dashboard does not connect</h2>
+<ol>
+<li>Close older installations or development builds from their tray menu, then launch the installed app from Start.</li>
+<li>Open <strong>Diagnostics</strong> and select <strong>Reconnect Agent</strong> or <strong>Refresh Report</strong>. Use <strong>Export Diagnostic Report</strong> if you need help. Review the report before sharing it.</li>
+<li>For startup failures, check <code>%LOCALAPPDATA%\Veltrix\ui-startup-error.log</code> and <code>agent-startup-error.log</code> in the same folder.</li>
+</ol>
+<h2 id="upgrade">Upgrade from Adaptive Computing</h2><p>Choose Exit utility from the previous tray icon before launching Veltrix Setup. Setup keeps the existing installation path and replaces the previous Start menu entries. Veltrix adopts the previous per-user data directory when its own directory is absent. App profiles, Window Sharing, App Lock preferences, history, and window settings stay together.</p>
+</main>
+</html>

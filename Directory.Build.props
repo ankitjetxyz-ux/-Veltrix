@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <Version>1.2.0</Version>
+    <Product>Veltrix</Product>
+    <Company>Veltrix contributors</Company>
+    <Description>Performance that follows you.</Description>
+    <RepositoryUrl>https://github.com/ankitjetxyz-ux/Veltrix</RepositoryUrl>
+  </PropertyGroup>
+  <!-- C# Dev Kit can inject a .NET 10 cache writer into a terminal using the .NET 8 SDK. -->
+  <PropertyGroup Condition="'$(EnableProjectDataOnBuild)' == 'true'
+                            and '$(DesignTimeBuild)' != 'true'
+                            and '$(MSBuildRuntimeType)' == 'Core'
+                            and $([MSBuild]::VersionLessThan('$(MSBuildVersion)', '18.0'))
+                            and ($([System.String]::Copy('$(CustomAfterMicrosoftCommonTargets)').ToLowerInvariant().EndsWith('microsoft.net.projectdata.targets'))
+                                 or $([System.String]::Copy('$(CustomAfterMicrosoftCommonCrossTargetingTargets)').ToLowerInvariant().EndsWith('microsoft.net.projectdata.targets')))">
+    <EnableProjectDataOnBuild>false</EnableProjectDataOnBuild>
+  </PropertyGroup>
+</Project>
